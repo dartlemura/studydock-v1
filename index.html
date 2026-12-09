@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f5" />
+  <meta name="description" content="A simple, synced home for your study notes and files." />
+  <title>StudyDock — Your study library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="authScreen" class="auth-screen">
+    <section class="auth-card">
+      <div class="brand-mark">S</div>
+      <p class="eyebrow">YOUR PERSONAL STUDY LIBRARY</p>
+      <h1>Everything for<br />your next big thing.</h1>
+      <p class="muted auth-intro">Keep your notes, screenshots, question papers and files together.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account mode">
+        <button id="signInTab" class="auth-tab active" type="button">Sign in</button>
+        <button id="signUpTab" class="auth-tab" type="button">Create account</button>
+      </div>
+      <form id="authForm" class="stack-form">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required />
+        <button id="authSubmit" class="primary-button full-button" type="submit">Sign in <span>↗</span></button>
+      </form>
+      <p id="authMessage" class="form-message" aria-live="polite"></p>
+      <p class="tiny-note">Your library is private to your account.</p>
+    </section>
+    <div class="auth-side-note">A calmer place to collect what matters.</div>
+  </main>
+
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="StudyDock home"><span class="brand-mark small-mark">S</span><span>studydock</span></a>
+      <button class="new-note-button" id="sidebarNewNote" type="button"><span>＋</span> New note</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="all" type="button"><span class="nav-icon">▦</span> All resources</button>
+        <button class="nav-link" data-view="pinned" type="button"><span class="nav-icon">⌑</span> Pinned</button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="section-heading"><span>FOLDERS</span><button id="addFolderButton" class="small-plus" type="button" aria-label="Create folder">＋</button></div>
+      <nav id="folderNav" class="folder-nav" aria-label="Folders"></nav>
+      <div class="sidebar-bottom">
+        <div class="account-chip"><span class="avatar">S</span><span id="accountEmail" class="account-email">Your account</span></div>
+        <button id="signOutButton" class="text-button" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="mobile-header">
+        <a class="brand" href="#"><span class="brand-mark small-mark">S</span><span>studydock</span></a>
+        <button id="mobileSignOut" class="text-button" type="button">Sign out</button>
+      </header>
+      <nav class="mobile-nav" aria-label="Quick navigation">
+        <button class="nav-link active" data-view="all" type="button"><span class="nav-icon">▦</span> All</button>
+        <button class="nav-link" data-view="pinned" type="button"><span class="nav-icon">⌑</span> Pinned</button>
+      </nav>
+      <div class="workspace-inner">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="pageEyebrow">YOUR SPACE</p>
+            <h1 id="pageTitle">All resources</h1>
+            <p id="pageSubtitle" class="muted">Your study material, all in one place.</p>
+          </div>
+          <div class="top-actions">
+            <label class="search-box" for="searchInput"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your library..." autocomplete="off" /></label>
+            <button id="uploadButton" class="secondary-button" type="button"><span>↑</span> Upload</button>
+            <button id="newNoteButton" class="primary-button" type="button"><span>＋</span> New note</button>
+            <input id="fileInput" class="visually-hidden" type="file" multiple />
+          </div>
+        </header>
+
+        <div id="statusBar" class="status-bar" role="status" aria-live="polite"></div>
+        <section id="folderSection" class="folder-section">
+          <div class="content-heading"><h2>Folders</h2><div class="heading-actions"><span id="folderCount" class="count-label">0 folders</span><button id="mainAddFolderButton" class="small-plus" type="button" aria-label="Create folder">＋</button></div></div>
+          <div id="folderGrid" class="folder-grid"></div>
+        </section>
+        <section class="items-section">
+          <div class="content-heading"><h2 id="itemsHeading">Recently added</h2><span id="itemCount" class="count-label">0 items</span></div>
+          <div id="itemGrid" class="item-grid"></div>
+          <div id="emptyState" class="empty-state hidden">
+            <div class="empty-illustration">✳</div>
+            <h3 id="emptyTitle">Your library starts here.</h3>
+            <p id="emptyText">Add a note or upload your first study file.</p>
+            <div class="empty-actions"><button id="emptyNewNote" class="primary-button" type="button">＋ New note</button><button id="emptyUpload" class="secondary-button" type="button">↑ Upload a file</button></div>
+          </div>
+        </section>
+        <footer class="workspace-footer"><span>STUDYDOCK</span><span id="syncStatus">Connected</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="editorDialog" class="app-dialog">
+    <form id="editorForm" class="dialog-form">
+      <div class="dialog-top"><div><p class="eyebrow" id="dialogEyebrow">QUICK NOTE</p><h2 id="dialogTitle">New note</h2></div><button class="close-button" type="button" data-close="editorDialog" aria-label="Close">×</button></div>
+      <label for="itemTitle">Title</label>
+      <input id="itemTitle" maxlength="160" placeholder="Give it a name" required />
+      <div id="noteContentWrap"><label for="itemContent">Your note</label><textarea id="itemContent" rows="7" placeholder="Write something worth keeping..."></textarea></div>
+      <label for="itemFolder">Save in</label>
+      <select id="itemFolder"><option value="">No folder</option></select>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close="editorDialog">Cancel</button><button id="saveItemButton" class="primary-button" type="submit">Save note</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="folderDialog" class="app-dialog compact-dialog">
+    <form id="folderForm" class="dialog-form">
+      <div class="dialog-top"><div><p class="eyebrow">ORGANISE</p><h2 id="folderDialogTitle">New folder</h2></div><button class="close-button" type="button" data-close="folderDialog" aria-label="Close">×</button></div>
+      <label for="folderName">Folder name</label>
+      <input id="folderName" maxlength="60" placeholder="e.g. Physics" required />
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close="folderDialog">Cancel</button><button class="primary-button" type="submit">Save folder</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
